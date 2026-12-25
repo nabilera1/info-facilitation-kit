@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예제 도구 | 정보 수업 나눔 키트</title>
+  <meta name="description" content="바로 써 보고 고칠 수 있는 정보 수업 도구 6가지">
+  <meta property="og:title" content="예제 도구 | 정보 수업 나눔 키트">
+  <meta property="og:description" content="바로 써 보고 고칠 수 있는 정보 수업 도구 6가지">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="container">
+  <section class="hero">
+    <h1>예제 도구</h1>
+    <p class="lead">트랙 A에서 무엇을 만들 수 있는지 보여 주는 완성품입니다. 빈 화면에서 시작하기 어렵다면 소스를 복사해 AI에게 붙여 넣고 “이 부분을 이렇게 바꿔 줘”로 시작하세요. 모두 HTML 파일 한 개라서 내려받으면 인터넷 없이도 열립니다.</p>
+    <nav class="toc"><a href="#binary">이진수 스피드 퀴즈</a><a href="#sort">정렬 한 단계씩</a><a href="#rle">압축 원리 체험기</a><a href="#graph">가짜 그래프 탐정</a><a href="#knn">K-NN 분류 판</a><a href="#schedule">CPU 줄 세우기</a></nav>
+  </section>
+  <div class="callout" style="margin-bottom:48px"><p><b>고친 도구를 나누는 방법</b>: AI 서비스의 공유 링크를 쓰거나, HTML 파일을 패들렛에 올립니다. 같은 요청문이라도 AI가 만드는 결과는 매번 다르므로, 올리기 전에 <a href="prompts.html#fix">세 가지를 확인</a>하세요.</p></div>
+
+  <section class="ex" id="binary">
+    <div>
+      <h2>이진수 스피드 퀴즈</h2>
+      <p><span class="tag brand">컴퓨팅 시스템</span></p>
+      <p>이진수와 십진수를 오가는 10문제입니다. 자릿값이 함께 보여서 처음 배우는 학생도 풀 수 있습니다. 오프닝 시연이 실패할 때 대신 띄우기 좋습니다.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/binary-quiz.html" target="_blank">크게 열기</a><a class="btn" href="examples/binary-quiz.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>16진수 문제를 섞어 줘</li><li>모둠 이름을 넣고 모둠별 점수판을 보여 줘</li><li>자릿값을 감추는 어려운 단계를 더해 줘</li></ul>
+    </div>
+    <iframe src="examples/binary-quiz.html" title="이진수 스피드 퀴즈" loading="lazy"></iframe>
+    <details data-src="examples/binary-quiz.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-binary">복사</button></div>
+      <pre id="pr-binary">고등학교 1학년용 이진수와 십진수 변환 퀴즈를 HTML 파일 한 개로 만들어 줘. 10문제를 무작위로 내고, 자릿값을 위에 보여 주고, 틀리면 어떻게 계산하는지 알려 주고, 마지막에 점수와 걸린 시간을 보여 줘. 교실 화면에서 보이게 글씨를 크게.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-binary">복사</button></div>
+      <pre class="code" id="src-binary" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+  <section class="ex" id="sort">
+    <div>
+      <h2>정렬 한 단계씩</h2>
+      <p><span class="tag brand">알고리즘과 프로그래밍</span></p>
+      <p>버블 정렬과 선택 정렬을 한 번 비교할 때마다 멈추며 봅니다. 비교 횟수와 교환 횟수를 세므로 두 방법의 차이가 숫자로 드러납니다.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/sort-steps.html" target="_blank">크게 열기</a><a class="btn" href="examples/sort-steps.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>삽입 정렬을 더해 줘</li><li>이미 정렬된 배열과 거꾸로 된 배열을 고르는 버튼을 넣어 줘</li><li>다음에 어떤 일이 일어날지 학생이 먼저 고르게 해 줘</li></ul>
+    </div>
+    <iframe src="examples/sort-steps.html" title="정렬 한 단계씩" loading="lazy"></iframe>
+    <details data-src="examples/sort-steps.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-sort">복사</button></div>
+      <pre id="pr-sort">버블 정렬과 선택 정렬을 한 단계씩 보여 주는 웹페이지를 HTML 파일 한 개로 만들어 줘. 막대 8개, 한 단계 버튼, 자동 실행, 비교 횟수와 교환 횟수 표시, 지금 비교하는 두 막대는 다른 색으로. 같은 숫자 배열로 두 방법을 비교할 수 있게 해 줘.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-sort">복사</button></div>
+      <pre class="code" id="src-sort" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+  <section class="ex" id="rle">
+    <div>
+      <h2>압축 원리 체험기</h2>
+      <p><span class="tag brand">데이터</span></p>
+      <p>글자를 넣으면 런 렝스 부호화로 바꾸고 길이를 비교합니다. 반복이 없으면 오히려 길어지는 것까지 확인할 수 있습니다.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/rle.html" target="_blank">크게 열기</a><a class="btn" href="examples/rle.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>8×8 흑백 그림을 눌러 그리고 압축하게 해 줘</li><li>한 번 나온 글자는 숫자를 빼는 방식과 비교해 줘</li><li>모둠끼리 압축률이 높은 문장 만들기 대회를 하게 해 줘</li></ul>
+    </div>
+    <iframe src="examples/rle.html" title="압축 원리 체험기" loading="lazy"></iframe>
+    <details data-src="examples/rle.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-rle">복사</button></div>
+      <pre id="pr-rle">런 렝스 부호화를 체험하는 웹페이지를 HTML 파일 한 개로 만들어 줘. 글자를 넣으면 압축 결과와 줄어든 비율을 바로 보여 주고, 되돌리기로 원래 글자가 나오는지도 확인하게 해 줘. 압축이 안 되는 예도 버튼으로 넣어 줘.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-rle">복사</button></div>
+      <pre class="code" id="src-rle" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+  <section class="ex" id="graph">
+    <div>
+      <h2>가짜 그래프 탐정</h2>
+      <p><span class="tag brand">데이터</span></p>
+      <p>같은 자료인데 세로축의 시작점만 옮겨도 차이가 커 보입니다. 직접 축을 움직이며 인상이 어떻게 달라지는지 봅니다.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/graph-detective.html" target="_blank">크게 열기</a><a class="btn" href="examples/graph-detective.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>꺾은선그래프로도 볼 수 있게 해 줘</li><li>제목을 과장되게 바꾸는 버튼을 넣고 무엇이 문제인지 묻게 해 줘</li><li>그림 크기로 과장하는 예를 더해 줘</li></ul>
+    </div>
+    <iframe src="examples/graph-detective.html" title="가짜 그래프 탐정" loading="lazy"></iframe>
+    <details data-src="examples/graph-detective.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-graph">복사</button></div>
+      <pre id="pr-graph">막대그래프의 세로축 시작점을 슬라이더로 바꾸면 차이가 과장되어 보이는 것을 체험하는 웹페이지를 HTML 파일 한 개로 만들어 줘. 실제 비율과 눈에 보이는 비율을 숫자로 비교하고, 속지 않는 방법을 학생이 스스로 적게 해 줘.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-graph">복사</button></div>
+      <pre class="code" id="src-graph" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+  <section class="ex" id="knn">
+    <div>
+      <h2>K-NN 분류 판</h2>
+      <p><span class="tag brand">인공지능</span></p>
+      <p>판을 눌러 새 점을 놓으면 가장 가까운 이웃 k개를 찾아 다수결로 분류합니다. k를 바꾸면 결과가 뒤집히는 자리를 찾아보세요.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/knn-board.html" target="_blank">크게 열기</a><a class="btn" href="examples/knn-board.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>학생이 자료 점을 직접 찍어 넣게 해 줘</li><li>판 전체를 분류 결과로 옅게 칠해 경계를 보여 줘</li><li>한쪽 종류만 많게 해서 치우친 자료의 문제를 보여 줘</li></ul>
+    </div>
+    <iframe src="examples/knn-board.html" title="K-NN 분류 판" loading="lazy"></iframe>
+    <details data-src="examples/knn-board.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-knn">복사</button></div>
+      <pre id="pr-knn">K-최근접 이웃 분류를 체험하는 웹페이지를 HTML 파일 한 개로 만들어 줘. 두 종류의 점이 있는 좌표판을 누르면 가까운 이웃 k개를 선으로 이어 보여 주고 다수결로 분류해 줘. k는 1, 3, 5, 7에서 고르게. 색뿐 아니라 모양으로도 구별되게.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-knn">복사</button></div>
+      <pre class="code" id="src-knn" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+  <section class="ex" id="schedule">
+    <div>
+      <h2>CPU 줄 세우기</h2>
+      <p><span class="tag brand">컴퓨팅 시스템</span></p>
+      <p>선입 선출(FCFS)과 라운드 로빈으로 같은 작업을 처리해 평균 대기 시간을 비교합니다. 긴 작업이 먼저 올 때와 나중에 올 때를 바꿔 보세요.</p>
+      <div class="btn-row"><a class="btn primary" href="examples/scheduling.html" target="_blank">크게 열기</a><a class="btn" href="examples/scheduling.html" download>내려받기</a></div>
+      <h3 style="margin-top:24px">이렇게 고쳐 달라고 해 보세요</h3>
+      <ul><li>짧은 작업 먼저(SJF)를 더해 줘</li><li>작업을 바꿀 때 드는 시간도 넣어 줘</li><li>결과를 보기 전에 평균 대기 시간을 예상해 적게 해 줘</li></ul>
+    </div>
+    <iframe src="examples/scheduling.html" title="CPU 줄 세우기" loading="lazy"></iframe>
+    <details data-src="examples/scheduling.html">
+      <summary>처음 요청문과 소스 코드</summary>
+      <div class="prompt-head" style="margin-top:14px"><h3>비슷한 도구를 부탁하는 요청문</h3><button type="button" class="btn small" data-copy="pr-schedule">복사</button></div>
+      <pre id="pr-schedule">운영체제의 FCFS와 라운드 로빈 스케줄링을 비교하는 웹페이지를 HTML 파일 한 개로 만들어 줘. 작업 4개의 실행 시간을 학생이 바꿀 수 있고, 시간 할당량도 바꿀 수 있게. 처리 순서를 색 막대로 보여 주고 작업별 대기 시간과 평균을 계산해 줘. 모든 작업은 동시에 도착한 것으로.</pre>
+      <div class="prompt-head" style="margin-top:20px"><h3>소스 코드</h3><button type="button" class="btn small" data-copy="src-schedule">복사</button></div>
+      <pre class="code" id="src-schedule" tabindex="0">펼치면 불러옵니다.</pre>
+    </details>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script>
+document.querySelectorAll("details[data-src]").forEach(d => d.addEventListener("toggle", async () => {
+  const box = d.querySelector("pre.code");
+  if (!d.open || box.dataset.ready) return;
+  try {
+    const r = await fetch(d.dataset.src);
+    if (!r.ok) throw new Error(r.status);
+    box.textContent = await r.text(); box.dataset.ready = 1;
+  } catch (e) { box.textContent = "소스를 불러오지 못했습니다. [내려받기]를 눌러 파일로 열어 주세요."; }
+}));
+</script>
+</body>
+</html>

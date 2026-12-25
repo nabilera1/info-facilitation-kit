@@ -4,100 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>정보 수업 나눔 키트</title>
-  <meta name="description" content="고등학교 정보교과 실습 연수를 마무리하는 2시간 퍼실리테이션 활동 키트: 진행 가이드, 활동 카드, AI 프롬프트, 진행 도구, 활동지">
-  <meta property="og:title" content="한 장씩 들고 와서, 서른 장 들고 가기">
-  <meta property="og:description" content="고등학교 정보교과 실습 연수 마무리 퍼실리테이션 키트">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>정</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <meta name="description" content="고등학교 정보교과 실습 연수를 마무리하는 2시간 퍼실리테이션 키트: 진행 가이드, 활동 카드, 예제 도구, 슬라이드, 활동지">
+  <meta property="og:title" content="정보 수업 나눔 키트">
+  <meta property="og:description" content="고등학교 정보교과 실습 연수를 마무리하는 2시간 퍼실리테이션 키트: 진행 가이드, 활동 카드, 예제 도구, 슬라이드, 활동지">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js"></script>
 </head>
 <body>
 <header id="site-header"></header>
 
-<main class="container">
-  <section class="hero">
-    <span class="eyebrow">고등학교 정보교과 실습 연수 · 마무리 120분</span>
+<main>
+  <section class="cover"><div class="container">
     <h1>한 장씩 들고 와서,<br>서른 장 들고 가기</h1>
-    <p class="lead">
-      단원별 실습에서 얻은 아이디어로 선생님 한 분 한 분이 부담 없이 <b>‘우리 교실에 바로 쓸 산출물 1개’</b>를 만듭니다.
-      30명이 만든 30개의 산출물을 패들렛 갤러리로 함께 나누고, 공동 자료집으로 들고 가며 연수를 마무리합니다.
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="guide.html">진행 가이드 보기 →</a>
-      <a class="btn" href="slides.html">진행 슬라이드 열기</a>
-      <a class="btn" href="tools.html">타이머 · 모둠 편성</a>
+    <p class="lead">고등학교 정보교과 실습 연수를 마무리하는 활동 키트입니다. 선생님 한 분이 우리 교실에 바로 쓸 산출물을 하나씩 만들고, 서른 명이 만든 서른 개를 함께 들고 갑니다.</p>
+    <div class="hero-actions"><a class="btn" href="slides.html">진행 슬라이드 열기</a><a class="btn line" href="guide.html">진행 가이드 보기</a></div>
+    <div class="plan" id="plan">
+      <div class="plan-set"><div class="seg" role="group" aria-label="연수 길이"><button type="button" data-len="120">120분</button><button type="button" data-len="90">90분</button><button type="button" data-len="60">60분</button></div>
+        <label>시작 시각 <input type="time" id="begin" value="14:00"></label></div>
+      <ol class="ribbon" id="ribbon"></ol>
     </div>
+  </div></section>
+
+  <div class="container">
+  <section>
+    <div class="section-head" style="margin-top:64px"><h2 id="plan-title"></h2><button type="button" class="btn small" id="copy-plan">시간표 복사</button></div>
+    <div class="table-wrap" style="margin-top:14px"><table>
+      <thead><tr><th>시각</th><th>단계</th><th>핵심 활동</th><th>결과물</th></tr></thead>
+      <tbody id="plan-rows"></tbody>
+    </table></div>
   </section>
 
   <section>
-    <h2>이 연수가 지키는 3가지 약속</h2>
+    <h2>이 연수가 지키는 세 가지</h2>
     <div class="grid cols-3">
-      <div class="card"><span class="emoji">🪶</span><h3>부담 없이</h3><p class="muted">발표 대신 갤러리, 지도안 대신 한 장 양식. 혼자 → 짝 → 모둠 순서로 천천히 넓혀 갑니다.</p></div>
-      <div class="card"><span class="emoji">🤖</span><h3>AI와 함께</h3><p class="muted">바이브 코딩으로 수업 도구를 만들고, AI 학생에게 미리 테스트해 봅니다. 코드를 몰라도 괜찮습니다.</p></div>
-      <div class="card"><span class="emoji">🎁</span><h3>모두가 들고 가기</h3><p class="muted">1인 1산출물이 모여 30개의 수업 아이디어 자료집이 됩니다. 연수가 끝나도 학습공동체로 이어집니다.</p></div>
+      <div class="card"><h3>부담 없이</h3><p class="muted">발표 대신 갤러리, 지도안 대신 한 장 양식을 씁니다. 혼자, 짝, 모둠 순서로 천천히 넓혀 갑니다.</p></div>
+      <div class="card"><h3>AI와 함께</h3><p class="muted">말로 부탁해 수업 도구를 만들고, AI 학생에게 미리 시험해 봅니다. 코드를 몰라도 괜찮습니다.</p></div>
+      <div class="card"><h3>모두가 들고 가기</h3><p class="muted">한 사람이 하나씩 만든 산출물이 모여 수업 아이디어 자료집이 되고, 연수 뒤에는 학습공동체로 이어집니다.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>120분 한눈에 보기</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>시간</th><th>단계</th><th>핵심 활동</th><th>결과물</th></tr></thead>
-        <tbody>
-          <tr><td class="time">0:00</td><td>① 체크인</td><td>실습 키워드 한 단어 + 오프닝 시연 (1분 만에 퀴즈 앱 만들기)</td><td>키워드 워드클라우드</td></tr>
-          <tr><td class="time">0:15</td><td>② 아이디어 꺼내기</td><td>1-2-4-All: “이건 우리 학생들에게 이렇게 적용해 보겠다”</td><td>아이디어 메모</td></tr>
-          <tr><td class="time">0:30</td><td>③ 만들기</td><td>트랙 선택: A 바이브 코딩 수업 도구 / B 한 장 활동 설계</td><td>1인 1산출물</td></tr>
-          <tr><td class="time">1:05</td><td>휴식</td><td>패들렛에 산출물 업로드</td><td>패들렛 게시물</td></tr>
-          <tr><td class="time">1:15</td><td>④ 다듬기</td><td>AI 학생 리허설 · 짝 리믹스</td><td>개선된 산출물</td></tr>
-          <tr><td class="time">1:30</td><td>⑤ 나누기</td><td>디지털 갤러리 워크 + 공감 투표 + 하이라이트 3</td><td>피드백 댓글</td></tr>
-          <tr><td class="time">1:50</td><td>⑥ 체크아웃</td><td>나와의 약속 한 문장 · 미래의 나에게</td><td>실천 약속 벽</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout">
-      <p><b>연수 안내문용 문장</b><br>
-      이번 연수 실습 중에 ‘이건 우리 학생들에게 이렇게 적용해 보겠다.’ 등의 아이디어를 모아 나눠보고(패들릿) 갤러리 워크로 서로의 아이디어를 둘러보며 ‘가져갈게요’ 댓글과 공감 표시를 남긴 뒤, 가장 많은 공감을 받은 아이디어를 함께 나누고 ‘다음 학기에 꼭 해 볼 한 가지’를 약속하며 연수를 마무리하고자 합니다.</p>
-    </div>
+    <h2>자료</h2>
+    <ul class="links">
+      <li><a href="guide.html"><b>진행 가이드</b><span>원칙, 역할 분담, 단계별로 할 말과 돌발 상황 대처</span></a></li>
+      <li><a href="activities.html"><b>활동 카드 12</b><span>남은 시간과 분위기에 맞춰 골라 쓰는 활동</span></a></li>
+      <li><a href="prompts.html"><b>AI 프롬프트와 아이디어 20</b><span>바이브 코딩, AI 학생 리허설, 막혔을 때 쓰는 요청문</span></a></li>
+      <li><a href="examples.html"><b>예제 도구 6</b><span>바로 써 보고 고칠 수 있는 수업 도구. 내려받으면 인터넷 없이도 열립니다</span></a></li>
+      <li><a href="tools.html"><b>진행 도구</b><span>타이머, 모둠 편성, 발표자 뽑기, 패들렛 QR</span></a></li>
+      <li><a href="worksheets.html"><b>인쇄용 활동지 4</b><span>한 장 설계, 갤러리 피드백, 실천 약속, 교실 적용 기록</span></a></li>
+      <li><a href="slides.html"><b>진행 슬라이드 14장</b><span>활동마다 타이머가 들어 있어 이 화면 하나로 진행합니다</span></a></li>
+      <li><a href="prep.html"><b>준비와 마무리</b><span>2주 전부터 한 달 뒤까지 할 일, 안내 문자, 설문, 결과 보고 양식</span></a></li>
+    </ul>
   </section>
 
   <section>
-    <h2>자료 바로가기</h2>
-    <div class="grid cols-3">
-      <a class="card link-card" href="guide.html"><span class="emoji">🧭</span><h3>진행 가이드</h3><p class="muted">퍼실리테이션 원칙, 역할 분담, 단계별 진행 멘트 대본</p></a>
-      <a class="card link-card" href="activities.html"><span class="emoji">🃏</span><h3>활동 카드 12</h3><p class="muted">체크인부터 체크아웃까지 골라 쓰는 퍼실리테이션 기법</p></a>
-      <a class="card link-card" href="prompts.html"><span class="emoji">✨</span><h3>AI 프롬프트 · 아이디어 카드</h3><p class="muted">바이브 코딩, AI 학생 리허설용 복사해서 쓰는 프롬프트</p></a>
-      <a class="card link-card" href="tools.html"><span class="emoji">⏱️</span><h3>진행 도구</h3><p class="muted">화면용 타이머, 모둠 편성, 랜덤 발표자 뽑기</p></a>
-      <a class="card link-card" href="worksheets.html"><span class="emoji">🖨️</span><h3>인쇄용 활동지</h3><p class="muted">한 장 설계 양식, 피드백 포스트잇, 실천 약속 카드</p></a>
-      <a class="card link-card" href="slides.html"><span class="emoji">🖥️</span><h3>진행 슬라이드</h3><p class="muted">브라우저에서 바로 띄우는 진행용 슬라이드 (← → 키)</p></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>준비물 체크리스트</h2>
+    <h2>준비물</h2>
     <div class="grid cols-2">
       <div class="card">
-        <h3>📦 오프라인</h3>
+        <h3>교실에</h3>
         <ul>
-          <li>포스트잇 3색 (노랑·파랑·초록), 1인 각 3장</li>
-          <li>원형 스티커 1인 3장 (공감 투표용)</li>
-          <li>네임펜, 마스킹테이프, 전지 2장 (키워드 벽, 주차장)</li>
-          <li>인쇄 활동지 1인 1부 (<a href="worksheets.html">활동지</a>)</li>
+          <li>포스트잇 3색(노랑, 파랑, 초록), 한 사람에 색마다 3장</li>
+          <li>공감 투표용 원형 스티커, 한 사람에 3장</li>
+          <li>네임펜, 마스킹테이프, 전지 2장(키워드 벽, 주차장)</li>
+          <li><a href="worksheets.html">인쇄 활동지</a> 한 사람에 한 부</li>
         </ul>
       </div>
       <div class="card">
-        <h3>💻 온라인</h3>
+        <h3>화면에</h3>
         <ul>
-          <li>패들렛 보드 1개 (셸프형, 단원별 열 + ‘나의 약속’ 열)</li>
-          <li>생성형 AI 계정 사전 로그인 안내 (Claude · ChatGPT · Gemini 중 택 1)</li>
-          <li>실시간 투표 도구 (멘티미터 · 띵커벨 · 패들렛 반응 중 택 1)</li>
-          <li>화면용 <a href="tools.html">타이머</a>, 패들렛 QR 코드</li>
+          <li><a href="guide.html#padlet">패들렛 보드</a> 1개(단원별 열과 ‘나의 약속’ 열)</li>
+          <li>생성형 AI 로그인 사전 안내(Claude, ChatGPT, Gemini 가운데 하나)</li>
+          <li>실시간 투표 도구(멘티미터, 띵커벨, 패들렛 반응 가운데 하나)</li>
+          <li><a href="tools.html#qr">패들렛 QR</a>과 <a href="slides.html">진행 슬라이드</a></li>
         </ul>
       </div>
     </div>
   </section>
+
+  <section>
+    <h2>연수 안내문에 넣을 문장</h2>
+    <div class="callout"><p id="notice">이번 연수에서는 실습하며 떠오른 ‘이건 우리 학생들에게 이렇게 적용해 보겠다’는 아이디어를 패들렛에 모아 나눕니다. 갤러리 워크로 서로의 아이디어를 둘러보며 ‘가져갈게요’ 댓글과 공감 표시를 남기고, 공감을 가장 많이 받은 아이디어를 함께 이야기한 뒤, ‘다음 학기에 꼭 해 볼 한 가지’를 약속하며 마무리합니다.</p></div>
+    <button type="button" class="btn" data-copy="notice">문장 복사</button>
+  </section>
+  </div>
 </main>
 
 <footer id="site-footer"></footer>
+<script src="assets/js/flow.js"></script>
+<script>
+const COLOR = { "체크인": 1, "꺼내기": 2, "만들기": 3, "휴식": 4, "올리기": 4, "다듬기": 5, "나누기": 6, "체크아웃": 7 };
+const begin = document.getElementById("begin");
+let len = "120", rows = [];
+function drawPlan() {
+  const [h, m] = (begin.value || "14:00").split(":").map(Number);
+  let at = h * 60 + m;
+  const clock = t => `${String(Math.floor(t / 60) % 24).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+  rows = FLOW[len].map(([name, min, what, result, id]) => { const r = { name, min, what, result, id, from: clock(at), to: clock(at + min) }; at += min; return r; });
+  document.querySelectorAll("[data-len]").forEach(b => b.setAttribute("aria-pressed", b.dataset.len === len));
+  document.getElementById("ribbon").innerHTML = rows.map(r => `<li style="--m:${r.min};--c:var(--c${COLOR[r.name]})"><a href="guide.html#${r.id}"><time>${r.from}</time><b>${r.name}</b><span>${r.min}분</span></a></li>`).join("");
+  document.getElementById("plan-title").textContent = `${len}분 시간표, ${rows[0].from}부터 ${rows.at(-1).to}까지`;
+  document.getElementById("plan-rows").innerHTML = rows.map(r => `<tr><td class="time">${r.from}–${r.to}</td><td><span class="tag phase" style="--c:var(--c${COLOR[r.name]})">${r.name}</span></td><td>${r.what}</td><td>${r.result}</td></tr>`).join("");
+}
+document.querySelector(".seg").addEventListener("click", e => { if (e.target.dataset.len) { len = e.target.dataset.len; drawPlan(); } });
+begin.addEventListener("input", drawPlan);
+document.getElementById("copy-plan").addEventListener("click", e => copyText(rows.map(r => `${r.from}–${r.to}\t${r.name}\t${r.what}`).join("\n"), e.target));
+drawPlan();
+</script>
 </body>
 </html>

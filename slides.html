@@ -4,22 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>진행 슬라이드 | 정보 수업 나눔 키트</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>정</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <meta name="description" content="타이머가 들어 있는 연수 진행 슬라이드 14장">
+  <meta property="og:title" content="진행 슬라이드 | 정보 수업 나눔 키트">
+  <meta property="og:description" content="타이머가 들어 있는 연수 진행 슬라이드 14장">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js"></script>
 </head>
 <body class="slides-mode">
-<div class="deck-progress" id="progress"></div>
-
 <!--
   슬라이드 수정 방법: <section class="slide"> 블록을 복사해 추가하거나 내용을 고치면 됩니다.
-  조작: ← → 키, 스페이스, 화면 클릭(오른쪽 = 다음, 왼쪽 = 이전), 모바일 스와이프, F 키 = 전체 화면
+  조작: ← → 키, 스페이스, 화면 클릭(오른쪽 = 다음, 왼쪽 = 이전), 모바일 스와이프, F 키 = 전체 화면, T 키 = 타이머 시작/멈춤
+  타이머: <section>에 data-clock="이름 분,이름 분" 을 적으면 그 슬라이드에 타이머가 생깁니다
 -->
 <div class="deck" id="deck">
 
-  <section class="slide">
-    <div class="kicker">고등학교 정보교과 실습 연수 · 마무리 120분</div>
+  <section class="slide title">
+    <div class="kicker">고등학교 정보교과 실습 연수, 마무리 120분</div>
     <h1>한 장씩 들고 와서,<br>서른 장 들고 가기</h1>
     <p class="muted">정보 수업 나눔 퍼실리테이션 워크숍</p>
   </section>
@@ -28,9 +31,9 @@
     <div class="kicker">오늘의 약속</div>
     <h2>오늘은 듣는 시간이 아니라<br>만들고 나누는 시간입니다</h2>
     <ul>
-      <li>🪶 정답은 없습니다. 한 장이면 충분합니다</li>
-      <li>🤝 말할 때는 짧게, 들을 때는 질문 하나만</li>
-      <li>⏱ 시간은 타이머가 지킵니다</li>
+      <li>정답은 없습니다. 한 장이면 충분합니다</li>
+      <li>말할 때는 짧게, 들을 때는 질문 하나만</li>
+      <li>시간은 타이머가 지킵니다</li>
     </ul>
   </section>
 
@@ -51,21 +54,21 @@
     </div>
   </section>
 
-  <section class="slide">
-    <div class="kicker">① 체크인 · 오프닝</div>
+  <section class="slide" style="--c:var(--c1)" data-clock="오프닝 5">
+    <div class="kicker">체크인, 오프닝</div>
     <h2>1분 만에 수업 도구 만들기</h2>
     <p>“고등학생용 이진수 변환 퀴즈 웹페이지를 만들어 줘.”</p>
-    <p class="muted">→ 코드는 한 줄도 쓰지 않습니다. 이것이 <b>바이브 코딩</b>입니다.</p>
+    <p class="muted">코드는 한 줄도 쓰지 않습니다. 이것이 <b>바이브 코딩</b>입니다.</p>
   </section>
 
-  <section class="slide">
-    <div class="kicker">① 체크인 · 7분</div>
-    <h2>이번 연수 실습 중<br>“우리 반에서 해 보고 싶다” 싶었던 순간을<br><span style="color:var(--brand)">한 단어</span>로</h2>
+  <section class="slide" style="--c:var(--c1)" data-clock="체크인 7">
+    <div class="kicker">체크인, 7분</div>
+    <h2>이번 연수 실습 중<br>“우리 반에서 해 보고 싶다” 싶었던 순간을<br>한 단어로</h2>
     <p class="muted">포스트잇에 쓰고, 모둠에서 단어 + 이유 한 문장씩</p>
   </section>
 
-  <section class="slide">
-    <div class="kicker">② 아이디어 꺼내기 · 15분</div>
+  <section class="slide" style="--c:var(--c2)" data-clock="혼자 3,짝 4,모둠 5,전체 3">
+    <div class="kicker">아이디어 꺼내기, 15분</div>
     <h2>“이건 우리 학생들에게<br>이렇게 적용해 보겠다”</h2>
     <div class="two">
       <ul>
@@ -80,8 +83,8 @@
     <p class="muted">짝 질문: “학생들이 이 활동에서 가장 먼저 하는 행동은 뭐예요?”</p>
   </section>
 
-  <section class="slide">
-    <div class="kicker">③ 만들기 · 35분</div>
+  <section class="slide" style="--c:var(--c3)" data-clock="만들기 35">
+    <div class="kicker">만들기, 35분</div>
     <h2>트랙을 골라 주세요</h2>
     <div class="two">
       <div class="card"><span class="tag accent">트랙 A</span><h3>바이브 코딩 수업 도구</h3><p class="muted">AI에게 말로 설명해 퀴즈, 시뮬레이터, 시각화 도구 만들기</p></div>
@@ -90,32 +93,31 @@
     <p class="muted">결과물은 모두 패들렛 게시물 1개 · 막히면 옆 사람에게 먼저!</p>
   </section>
 
-  <section class="slide">
+  <section class="slide" style="--c:var(--c3)">
     <div class="kicker">패들렛 게시물 양식</div>
     <h2>이렇게 올려 주세요</h2>
-    <ul>
+    <div class="with-qr"><ul>
       <li><b>제목</b> [단원] 실습 이름 → 우리 교실 버전</li>
       <li><b>우리 학생은</b> 학년 · 특성</li>
       <li><b>이렇게 적용</b> 한두 문장 (앱이면 링크)</li>
       <li><b>기대 반응</b> 학생들이 ~할 것 같다</li>
-    </ul>
+    </ul><div class="qr" data-qr hidden></div></div>
   </section>
 
-  <section class="slide">
-    <div class="kicker">☕ 휴식 · 10분</div>
-    <div class="big">10:00</div>
-    <p>쉬는 동안 패들렛에 산출물을 올려 주세요</p>
+  <section class="slide" style="--c:var(--c4)" data-clock="휴식 10">
+    <div class="kicker">휴식, 10분</div>
+    <div class="with-qr"><h2>쉬는 동안 패들렛에<br>산출물을 올려 주세요</h2><div class="qr" data-qr hidden></div></div>
   </section>
 
-  <section class="slide">
-    <div class="kicker">④ 다듬기 · 15분</div>
+  <section class="slide" style="--c:var(--c5)" data-clock="리허설 8,리믹스 7">
+    <div class="kicker">다듬기, 15분</div>
     <h2>AI 학생에게 먼저 수업해 보기</h2>
     <p>“너는 프로그래밍을 처음 배우는 고1 학생이야. 이 활동을 풀면서 헷갈리는 부분을 질문해 줘.”</p>
-    <p class="muted">→ 헷갈려 한 지점 <b>딱 한 곳</b>만 고치기 · 이어서 짝과 리믹스</p>
+    <p class="muted">헷갈려 한 지점 <b>딱 한 곳</b>만 고치기 · 이어서 짝과 리믹스</p>
   </section>
 
-  <section class="slide">
-    <div class="kicker">⑤ 나누기 · 디지털 갤러리 워크</div>
+  <section class="slide" style="--c:var(--c6)" data-clock="갤러리 12,내 게시물 3">
+    <div class="kicker">나누기, 디지털 갤러리 워크</div>
     <h2>둘러보고, 공감하고, 남기기</h2>
     <ul>
       <li>❤️ 공감(하트)은 1인 최대 3개</li>
@@ -125,46 +127,67 @@
     </ul>
   </section>
 
-  <section class="slide">
-    <div class="kicker">⑤ 나누기 · 하이라이트</div>
+  <section class="slide" style="--c:var(--c6)" data-clock="하이라이트 5">
+    <div class="kicker">나누기, 하이라이트</div>
     <h2>가장 많이 “가져갈게요”를 받은<br>아이디어 3</h2>
     <p class="muted">작성자 선생님, 30초만 이야기해 주세요<br>“어떤 학생들을 떠올리며 만드셨어요?”</p>
   </section>
 
-  <section class="slide">
-    <div class="kicker">⑥ 체크아웃 · 나와의 약속</div>
+  <section class="slide" style="--c:var(--c7)" data-clock="약속 4">
+    <div class="kicker">체크아웃, 나와의 약속</div>
     <h2>다음 학기 <u>　　</u>월에,<br>저는 <u>　　　　</u> 수업에서<br><u>　　　　　　</u>을 해 보겠습니다.</h2>
     <p class="muted">모둠에서 말하고 → 패들렛 ‘나의 약속’ 열에 올리기</p>
   </section>
 
-  <section class="slide">
+  <section class="slide title">
     <div class="kicker">마무리</div>
     <h1>한 장씩 들고 오셨고,<br>이제 서른 장을 들고 가십니다</h1>
     <ul>
-      <li>📚 패들렛 자료집은 PDF로 공유됩니다</li>
-      <li>💬 교실에서 해 본 이야기는 학습공동체 단톡방에</li>
-      <li>📝 만족도 설문에 참여해 주세요</li>
+      <li>패들렛 자료집은 PDF로 공유됩니다</li>
+      <li>교실에서 해 본 이야기는 학습공동체 단톡방에</li>
+      <li>만족도 설문에 참여해 주세요</li>
     </ul>
   </section>
 </div>
 
 <div class="deck-bar">
-  <a class="btn small" href="index.html" title="홈">⌂</a>
-  <button class="btn small" id="prev" aria-label="이전">←</button>
+  <a class="btn small" href="index.html" >홈</a>
+  <button class="btn small" id="prev">이전</button>
   <span id="count">1 / 1</span>
-  <button class="btn small" id="next" aria-label="다음">→</button>
-  <button class="btn small" id="full" title="전체 화면 (F)">⛶</button>
-  <a class="btn small" href="tools.html" target="_blank" title="타이머 새 창">⏱</a>
+  <button class="btn small" id="next">다음</button>
+  <button class="btn small wide" id="full" title="F 키">전체 화면</button>
+  <a class="btn small wide" href="tools.html" target="_blank">도구</a>
 </div>
 
+<script src="assets/vendor/qrcode.js"></script>
 <script>
+/* 슬라이드 안의 타이머. 다른 슬라이드로 넘어가도 계속 센다 */
+document.querySelectorAll("[data-clock]").forEach(slide => {
+  const items = slide.dataset.clock.split(",").map(x => { const k = x.lastIndexOf(" "); return [x.slice(0, k), +x.slice(k + 1)]; });
+  const box = document.createElement("div");
+  box.className = "clock";
+  box.innerHTML = `<output></output>${items.length > 1 ? items.map(([n, m], k) => `<button type="button" class="chip" aria-pressed="${!k}" data-k="${k}">${n} ${m}분</button>`).join("") : ""}
+    <button type="button" class="btn primary go">시작</button><button type="button" class="btn plus">+1분</button><button type="button" class="btn again">다시</button>`;
+  slide.append(box);
+  const out = box.querySelector("output"), go = box.querySelector(".go");
+  const t = slide.timer = new Countdown(c => {
+    out.textContent = c.text(); out.classList.toggle("warn", c.left > 0 && c.left <= 60); out.classList.toggle("done", c.left === 0);
+    go.textContent = c.running ? "멈춤" : "시작";
+  });
+  t.set(items[0][1]);
+  go.onclick = () => t.running ? t.stop() : t.start();
+  box.querySelector(".plus").onclick = () => t.add(1);
+  box.querySelector(".again").onclick = () => t.reset();
+  box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { t.set(items[b.dataset.k][1]); box.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+});
+if (store.get("padlet")) document.querySelectorAll("[data-qr]").forEach(q => { q.hidden = false; q.innerHTML = qrSvg(store.get("padlet")); });
+
 const slides = [...document.querySelectorAll(".slide")];
 let i = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), slides.length - 1);
 function show(n) {
   i = Math.min(Math.max(n, 0), slides.length - 1);
   slides.forEach((s, k) => s.classList.toggle("active", k === i));
   document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
-  document.getElementById("progress").style.width = `${((i + 1) / slides.length) * 100}%`;
   history.replaceState(null, "", `#${i + 1}`);
 }
 document.getElementById("prev").onclick = () => show(i - 1);
@@ -172,14 +195,17 @@ document.getElementById("next").onclick = () => show(i + 1);
 document.getElementById("full").onclick = toggleFull;
 function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
 document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if ([" ", "Enter"].includes(e.key) && e.target.closest("a,button")) return;   // 버튼을 고른 상태에서는 버튼이 먼저
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
   if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
   if (e.key === "Home") show(0);
   if (e.key === "End") show(slides.length - 1);
-  if (e.key.toLowerCase() === "f") toggleFull();
+  if (e.key.toLowerCase() === "f" || e.key === "ㄹ") toggleFull();
+  if (e.key.toLowerCase() === "t" || e.key === "ㅅ") { const t = slides[i].timer; if (t) t.running ? t.stop() : t.start(); }
 });
 document.getElementById("deck").addEventListener("click", e => {
-  if (e.target.closest("a,button")) return;
+  if (e.target.closest("a,button,.clock")) return;
   e.clientX > innerWidth / 2 ? show(i + 1) : show(i - 1);
 });
 let sx = null;
