@@ -4,155 +4,152 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>진행 도구 | 정보 수업 나눔 키트</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>정</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <meta name="description" content="활동 타이머, 모둠 편성, 발표자 뽑기, QR 만들기">
+  <meta property="og:title" content="진행 도구 | 정보 수업 나눔 키트">
+  <meta property="og:description" content="활동 타이머, 모둠 편성, 발표자 뽑기, QR 만들기">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js"></script>
 </head>
 <body>
 <header id="site-header"></header>
 
 <main class="container">
   <section class="hero">
-    <span class="eyebrow">화면에 띄워 쓰는</span>
     <h1>진행 도구</h1>
-    <p class="lead">타이머, 모둠 편성, 랜덤 발표자 뽑기. 인터넷이 끊겨도 페이지만 열려 있으면 동작합니다.</p>
-    <nav class="toc"><a href="#timer">⏱ 타이머</a><a href="#groups">👥 모둠 편성</a><a href="#picker">🎲 발표자 뽑기</a></nav>
+    <p class="lead">타이머, 모둠 편성, 발표자 뽑기, QR 만들기. 입력한 이름과 주소는 이 브라우저 밖으로 나가지 않습니다. 인터넷이 끊겨도 페이지만 열려 있으면 동작합니다.</p>
+    <nav class="toc"><a href="#timer">타이머</a><a href="#groups">모둠 편성</a><a href="#picker">발표자 뽑기</a><a href="#qr">패들렛 QR</a></nav>
   </section>
 
-  <section id="timer" class="card">
-    <div class="section-head"><h2 style="margin-top:0">⏱ 활동 타이머</h2><button class="btn small" id="fs">전체 화면</button></div>
-    <p class="muted small" id="timer-label">단계를 고르거나 분을 입력하세요.</p>
-    <div class="btn-row" id="presets"></div>
+  <section id="timer" class="panel">
+    <div class="section-head"><h2>활동 타이머</h2><button type="button" class="btn small" id="fs">전체 화면</button></div>
+    <p class="muted" id="timer-label">단계를 고르거나 분을 입력하세요.</p>
+    <div class="btn-row center" id="presets"></div>
     <div class="timer-display" id="display">05:00</div>
-    <div class="btn-row">
+    <div class="btn-row center">
       <input type="number" id="custom" min="1" max="120" value="5" aria-label="분">
-      <button class="btn" id="set">분 설정</button>
-      <button class="btn primary" id="start">시작</button>
-      <button class="btn" id="pause">일시정지</button>
-      <button class="btn" id="reset">다시</button>
-      <button class="btn" id="plus">+1분</button>
+      <button type="button" class="btn" id="set">분 설정</button>
+      <button type="button" class="btn primary" id="start">시작</button>
+      <button type="button" class="btn" id="pause">일시정지</button>
+      <button type="button" class="btn" id="reset">다시</button>
+      <button type="button" class="btn" id="plus">+1분</button>
     </div>
-    <p class="muted small" style="text-align:center;margin-top:12px">1분 남으면 주황색, 끝나면 알림음이 울립니다. 단축키: <kbd>Space</kbd> 시작/정지</p>
+    <p class="muted small" style="text-align:center;margin:14px 0 0">1분 남으면 주황색, 끝나면 알림음이 울립니다. 단축키: <kbd>Space</kbd> 시작/정지</p>
   </section>
 
-  <section id="groups" class="card" style="margin-top:24px">
-    <h2 style="margin-top:0">👥 모둠 편성</h2>
-    <p class="muted small">이름을 한 줄에 한 명씩 붙여 넣으세요. 비워 두면 1번~30번으로 편성합니다. 같은 학교 선생님이 한 모둠에 몰리지 않게 섞을 때 유용합니다.</p>
-    <textarea id="names" rows="5" placeholder="김정보&#10;이데이터&#10;박알고"></textarea>
-    <div class="btn-row" style="justify-content:flex-start;margin-top:10px;align-items:center">
+  <section id="groups" class="panel">
+    <h2>모둠 편성</h2>
+    <p class="muted">이름을 한 줄에 한 명씩 붙여 넣으세요. 비워 두면 1번부터 30번까지로 편성합니다. <code>김정보, 수남고</code>처럼 이름 뒤에 쉼표와 학교를 적으면 같은 학교 선생님을 되도록 다른 모둠에 나눕니다.</p>
+    <textarea id="names" rows="5" aria-label="이름 목록" placeholder="김정보, 가람고&#10;이데이터, 나래고&#10;박알고, 가람고"></textarea>
+    <div class="btn-row" style="margin-top:12px">
       <label for="gcount">모둠 수</label>
       <input type="number" id="gcount" min="2" max="15" value="6">
-      <button class="btn primary" id="make">섞어서 편성</button>
+      <button type="button" class="btn primary" id="make">섞어서 편성</button><button type="button" class="btn" id="copy-groups" hidden>결과 복사</button>
     </div>
     <div class="groups" id="group-out"></div>
   </section>
 
-  <section id="picker" class="card" style="margin-top:24px">
-    <h2 style="margin-top:0">🎲 발표자 · 모둠 뽑기</h2>
-    <p class="muted small">위 이름 목록을 사용합니다. 비어 있으면 1모둠~6모둠 중에서 뽑습니다. 한 번 뽑힌 사람은 다시 뽑히지 않습니다.</p>
-    <div class="picked" id="picked">?</div>
-    <div class="btn-row"><button class="btn primary" id="pick">뽑기</button><button class="btn" id="pick-reset">처음부터</button></div>
+  <section id="picker" class="panel">
+    <h2>발표자와 모둠 뽑기</h2>
+    <p class="muted">위 이름 목록을 사용합니다. 비어 있으면 1모둠부터 위에 적은 모둠 수까지 중에서 뽑습니다. 한 번 뽑힌 사람은 다시 뽑히지 않습니다.</p>
+    <div class="picked" id="picked" aria-live="polite">?</div>
+    <div class="btn-row center"><button type="button" class="btn primary" id="pick">뽑기</button><button type="button" class="btn" id="pick-reset">처음부터</button></div>
+  </section>
+
+  <section id="qr" class="panel">
+    <h2>패들렛 QR</h2>
+    <p class="muted">패들렛 주소를 넣으면 QR을 만들고, 이 브라우저의 <a href="slides.html#8">슬라이드</a> 8번과 9번에도 함께 띄웁니다. 띄우기 전에 휴대폰으로 한 번 찍어 확인하세요.</p>
+    <div class="btn-row"><input type="url" id="qr-url" style="flex:1;min-width:240px" placeholder="https://padlet.com/…" aria-label="패들렛 주소"><button type="button" class="btn primary" id="qr-make">QR 만들기</button><button type="button" class="btn" id="qr-clear">지우기</button></div>
+    <p id="qr-say" aria-live="polite" style="margin:10px 0 0"></p>
+    <div class="qr" id="qr-out" hidden></div>
   </section>
 </main>
 
 <footer id="site-footer"></footer>
 
+<script src="assets/vendor/qrcode.js"></script>
 <script>
+const $ = id => document.getElementById(id);
+
 /* ---------- 타이머 ---------- */
-const PRESETS = [["체크인", 7], ["1 혼자", 3], ["2 짝", 4], ["4 모둠", 5], ["만들기", 35], ["휴식", 10], ["리허설", 8], ["갤러리", 12], ["약속", 4]];
-let total = 300, left = 300, timerId = null;
-const display = document.getElementById("display");
-const label = document.getElementById("timer-label");
-
-document.getElementById("presets").innerHTML = PRESETS.map(([n, m]) =>
-  `<button class="chip" data-min="${m}" data-name="${n}">${n} ${m}′</button>`).join("");
-document.getElementById("presets").addEventListener("click", e => {
+const PRESETS = [["오프닝", 5], ["체크인", 7], ["1 혼자", 3], ["2 짝", 4], ["4 모둠", 5], ["만들기", 35], ["휴식", 10], ["리허설", 8], ["리믹스", 7], ["갤러리", 12], ["약속", 4]];
+const display = $("display");
+const timer = new Countdown(t => {
+  display.textContent = t.text();
+  display.classList.toggle("warn", t.left > 0 && t.left <= 60);
+  display.classList.toggle("done", t.left === 0);
+  document.title = t.running ? `${t.text()} 타이머` : "진행 도구 | 정보 수업 나눔 키트";
+});
+$("presets").innerHTML = PRESETS.map(([n, m]) => `<button type="button" class="chip" data-min="${m}" data-name="${n}">${n} ${m}분</button>`).join("");
+$("presets").addEventListener("click", e => {
   const m = e.target.dataset.min;
-  if (m) { setMinutes(+m); label.textContent = `${e.target.dataset.name} · ${m}분`; }
+  if (m) { timer.set(+m); $("timer-label").textContent = `${e.target.dataset.name} ${m}분`; }
 });
-
-function fmt(s) { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`; }
-function draw() {
-  display.textContent = fmt(left);
-  display.classList.toggle("warn", left > 0 && left <= 60);
-  display.classList.toggle("done", left === 0);
-  document.title = timerId ? `${fmt(left)} · 타이머` : "진행 도구 | 정보 수업 나눔 키트";
-}
-function setMinutes(m) { stop(); total = left = Math.round(m * 60); draw(); }
-function stop() { clearInterval(timerId); timerId = null; draw(); }
-function start() {
-  if (timerId || left === 0) return;
-  timerId = setInterval(() => {
-    left = Math.max(0, left - 1);
-    if (left === 0) { stop(); beep(); }
-    draw();
-  }, 1000);
-  draw();
-}
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, .35, .7].forEach(t => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(.25, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .3);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .3);
-    });
-  } catch (e) {}
-}
-document.getElementById("start").onclick = start;
-document.getElementById("pause").onclick = stop;
-document.getElementById("reset").onclick = () => { stop(); left = total; draw(); };
-document.getElementById("plus").onclick = () => { left += 60; total = Math.max(total, left); draw(); };
-document.getElementById("set").onclick = () => { const v = +document.getElementById("custom").value; if (v > 0) { setMinutes(v); label.textContent = `${v}분`; } };
-document.getElementById("fs").onclick = () => {
-  const el = document.getElementById("timer");
-  if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.();
-};
+$("start").onclick = () => timer.start();
+$("pause").onclick = () => timer.stop();
+$("reset").onclick = () => timer.reset();
+$("plus").onclick = () => timer.add(1);
+$("set").onclick = () => { const v = +$("custom").value; if (v > 0) { timer.set(v); $("timer-label").textContent = `${v}분`; } };
+$("fs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $("timer").requestFullscreen?.(); };
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && !["TEXTAREA", "INPUT"].includes(document.activeElement.tagName)) {
-    e.preventDefault(); timerId ? stop() : start();
-  }
+  if (e.code === "Space" && !/^(TEXTAREA|INPUT|BUTTON|A)$/.test(document.activeElement.tagName)) { e.preventDefault(); timer.running ? timer.stop() : timer.start(); }
 });
-draw();
+timer.set(5);
 
 /* ---------- 모둠 편성 ---------- */
-function getNames() {
-  const raw = document.getElementById("names").value.split("\n").map(s => s.trim()).filter(Boolean);
-  return raw.length ? raw : Array.from({ length: 30 }, (_, i) => `${i + 1}번`);
-}
+const people = () => $("names").value.split("\n").map(s => s.trim()).filter(Boolean).map(s => { const [name, school = ""] = s.split(",").map(x => x.trim()); return { name, school }; });
+const groupCount = () => Math.min(15, people().length || 15, Math.max(2, Math.round(+$("gcount").value) || 6));
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-document.getElementById("make").onclick = () => {
-  const n = Math.max(2, +document.getElementById("gcount").value || 6);
+/* 같은 학교끼리 이어 세운 뒤 한 명씩 차례로 모둠에 넣는다. 모둠 수보다 적은 학교는 한 모둠에 두 명이 들어가지 않는다 */
+function makeGroups(list, n) {
+  const bySchool = {};
+  shuffle(list).forEach((p, i) => (bySchool[p.school || "?" + i] = bySchool[p.school || "?" + i] || []).push(p));
   const groups = Array.from({ length: n }, () => []);
-  shuffle(getNames()).forEach((name, i) => groups[i % n].push(name));
-  document.getElementById("group-out").innerHTML = groups.map((g, i) =>
-    `<div class="group"><h4>${i + 1}모둠 <span class="muted small">(${g.length}명)</span></h4><ul>${g.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+  shuffle(Object.values(bySchool)).flat().forEach((p, i) => groups[i % n].push(p));
+  return shuffle(groups).map(shuffle);
+}
+let made = [];
+$("make").onclick = () => {
+  const list = people();
+  made = makeGroups(list.length ? list : Array.from({ length: 30 }, (_, i) => ({ name: `${i + 1}번`, school: "" })), groupCount());
+  $("group-out").innerHTML = made.map((g, i) => `<div class="group" style="--c:var(--c${i % 7 + 1})"><h4>${i + 1}모둠 (${g.length}명)</h4><ul>${g.map(p => `<li>${esc(p.name)}</li>`).join("")}</ul></div>`).join("");
+  $("copy-groups").hidden = false;
 };
+$("copy-groups").onclick = e => copyText(made.map((g, i) => `${i + 1}모둠: ${g.map(p => p.name).join(", ")}`).join("\n"), e.target);
 
 /* ---------- 뽑기 ---------- */
-let used = new Set();
-function pool() {
-  const raw = document.getElementById("names").value.split("\n").map(s => s.trim()).filter(Boolean);
-  return raw.length ? raw : Array.from({ length: 6 }, (_, i) => `${i + 1}모둠`);
-}
-document.getElementById("pick").onclick = () => {
-  const rest = pool().filter(x => !used.has(x));
-  const out = document.getElementById("picked");
-  if (!rest.length) { out.textContent = "모두 뽑았어요!"; return; }
+let used = new Set(), spin = null;      // 이름이 같은 사람도 구별하려고 순서 번호로 기억한다
+$("pick").onclick = () => {
+  if (spin) return;
+  const list = people(), pool = list.length ? list.map(p => p.name) : Array.from({ length: groupCount() }, (_, i) => `${i + 1}모둠`);
+  const rest = pool.map((_, i) => i).filter(i => !used.has(i)), out = $("picked");
+  if (!rest.length) { out.textContent = "모두 뽑았습니다"; return; }
   let k = 0;
-  const spin = setInterval(() => {
-    out.textContent = rest[Math.floor(Math.random() * rest.length)];
-    if (++k > 14) {
-      clearInterval(spin);
-      const final = rest[Math.floor(Math.random() * rest.length)];
-      used.add(final); out.textContent = final;
-    }
+  spin = setInterval(() => {
+    const i = rest[Math.floor(Math.random() * rest.length)];
+    out.textContent = pool[i];
+    if (++k > 14) { clearInterval(spin); spin = null; used.add(i); }
   }, 60);
 };
-document.getElementById("pick-reset").onclick = () => { used.clear(); document.getElementById("picked").textContent = "?"; };
+$("pick-reset").onclick = () => { clearInterval(spin); spin = null; used.clear(); $("picked").textContent = "?"; };
+$("names").addEventListener("input", () => used.clear());
+
+/* ---------- 패들렛 QR ---------- */
+function showQr(url) {
+  $("qr-out").hidden = !url;
+  $("qr-out").innerHTML = url ? qrSvg(url) : "";
+}
+$("qr-make").onclick = () => {
+  let url = $("qr-url").value.trim();
+  if (url && !/^https?:\/\//.test(url)) url = "https://" + url;
+  try { if (!/\./.test(new URL(url).hostname)) throw 0; } catch (e) { $("qr-say").textContent = "주소를 다시 확인해 주세요. 예: https://padlet.com/…"; return; }
+  try { showQr(url); } catch (e) { $("qr-say").textContent = "주소가 너무 길어 QR로 만들 수 없습니다. 짧은 주소를 써 주세요."; return; }
+  $("qr-url").value = url; store.set("padlet", url); $("qr-say").textContent = "만들었습니다. 슬라이드에도 나옵니다.";
+};
+$("qr-clear").onclick = () => { $("qr-url").value = ""; store.set("padlet", ""); showQr(""); $("qr-say").textContent = "지웠습니다."; };
+if (store.get("padlet")) { $("qr-url").value = store.get("padlet"); showQr(store.get("padlet")); }
 </script>
 </body>
 </html>

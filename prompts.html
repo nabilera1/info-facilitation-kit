@@ -4,30 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 프롬프트 | 정보 수업 나눔 키트</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>정</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <meta name="description" content="바이브 코딩, AI 학생 리허설 프롬프트와 수업 아이디어 20">
+  <meta property="og:title" content="AI 프롬프트 | 정보 수업 나눔 키트">
+  <meta property="og:description" content="바이브 코딩, AI 학생 리허설 프롬프트와 수업 아이디어 20">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js"></script>
 </head>
 <body>
 <header id="site-header"></header>
 
 <main class="container">
   <section class="hero">
-    <span class="eyebrow">복사해서 바로 쓰기</span>
-    <h1>AI 프롬프트 · 아이디어 카드</h1>
+    <h1>AI 프롬프트와 아이디어 카드</h1>
     <p class="lead">Claude, ChatGPT, Gemini 등 어떤 생성형 AI에서도 쓸 수 있습니다. <b>[대괄호]</b> 부분만 바꿔 쓰세요. 웹앱을 바로 실행해 보려면 각 서비스의 캔버스·아티팩트 기능이 켜진 상태에서 요청하세요.</p>
-    <nav class="toc"><a href="#vibe">바이브 코딩</a><a href="#rehearsal">AI 학생 리허설</a><a href="#remix">리믹스</a><a href="#sheet">활동지 · 루브릭</a><a href="#ideas">아이디어 카드 20</a></nav>
+    <nav class="toc"><a href="#vibe">바이브 코딩</a><a href="#rehearsal">AI 학생 리허설</a><a href="#remix">리믹스</a><a href="#fix">막혔을 때</a><a href="#sheet">활동지와 루브릭</a><a href="#ideas">아이디어 카드 20</a></nav>
   </section>
 
   <div class="callout accent"><p><b>안전 수칙</b>: 학생 이름, 성적, 사진 등 개인정보는 입력하지 않습니다. 학생 수업에 활용할 때는 서비스 이용 연령과 학교 정책을 먼저 확인하세요.</p></div>
 
   <section id="vibe">
-    <h2>💻 바이브 코딩: 말로 만드는 수업 도구</h2>
+    <h2>바이브 코딩: 말로 만드는 수업 도구</h2>
     <div class="grid cols-2">
       <div class="card prompt">
-        <h3>① 첫 요청 템플릿</h3>
-        <button class="btn small copy-btn" data-copy="p1">복사</button>
+        <div class="prompt-head"><h3>첫 요청 템플릿</h3><button type="button" class="btn small" data-copy="p1">복사</button></div>
         <pre id="p1">고등학교 [1]학년 정보 수업에서 쓸 웹페이지 하나를 HTML 파일 한 개로 만들어 줘.
 
 - 단원: [알고리즘과 프로그래밍]
@@ -37,8 +39,7 @@
 - 조건: 인터넷 연결 없이도 동작, 한국어 안내 문구</pre>
       </div>
       <div class="card prompt">
-        <h3>② 고쳐 달라고 할 때</h3>
-        <button class="btn small copy-btn" data-copy="p2">복사</button>
+        <div class="prompt-head"><h3>고쳐 달라고 할 때</h3><button type="button" class="btn small" data-copy="p2">복사</button></div>
         <pre id="p2">좋아. 다음을 고쳐 줘.
 1. [버튼이 너무 작아. 두 배로 키워 줘]
 2. [정답이면 초록색, 오답이면 빨간색으로 표시해 줘]
@@ -46,14 +47,12 @@
 나머지 기능은 그대로 유지해 줘.</pre>
       </div>
       <div class="card prompt">
-        <h3>③ 퀴즈 앱 (오프닝 시연용)</h3>
-        <button class="btn small copy-btn" data-copy="p3">복사</button>
+        <div class="prompt-head"><h3>퀴즈 앱 (오프닝 시연용)</h3><button type="button" class="btn small" data-copy="p3">복사</button></div>
         <pre id="p3">고등학생용 ‘이진수 ↔ 십진수 변환’ 연습 퀴즈 웹페이지를 HTML 파일 한 개로 만들어 줘.
 10문제를 무작위로 내고, 정답이면 짧은 효과와 함께 다음 문제로 넘어가고, 마지막에 점수와 다시 하기 버튼을 보여 줘. 교실 화면에서 보이게 글씨를 크게 해 줘.</pre>
       </div>
       <div class="card prompt">
-        <h3>④ 아이디어가 없을 때</h3>
-        <button class="btn small copy-btn" data-copy="p4">복사</button>
+        <div class="prompt-head"><h3>아이디어가 없을 때</h3><button type="button" class="btn small" data-copy="p4">복사</button></div>
         <pre id="p4">나는 고등학교 정보 교사야. [데이터] 단원에서 학생들이 직접 조작하며 개념을 이해할 수 있는 웹 기반 수업 도구 아이디어를 5개 추천해 줘.
 각 아이디어마다 이름, 학생이 하는 활동, 수업 시간 10분 안에 쓸 수 있는지를 표로 정리해 줘.</pre>
       </div>
@@ -61,11 +60,10 @@
   </section>
 
   <section id="rehearsal">
-    <h2>🎭 AI 학생 리허설</h2>
+    <h2>AI 학생 리허설</h2>
     <div class="grid cols-2">
       <div class="card prompt">
-        <h3>처음 배우는 학생</h3>
-        <button class="btn small copy-btn" data-copy="p5">복사</button>
+        <div class="prompt-head"><h3>처음 배우는 학생</h3><button type="button" class="btn small" data-copy="p5">복사</button></div>
         <pre id="p5">지금부터 너는 프로그래밍을 처음 배우는 고등학교 1학년 학생이야. 정보 과목에 관심은 있지만 수학을 어려워해.
 아래 활동을 실제로 풀어 보면서, 학생 말투로
 1) 헷갈리는 부분에서 할 법한 질문 3개
@@ -75,8 +73,7 @@
 [활동 내용 붙여넣기]</pre>
       </div>
       <div class="card prompt">
-        <h3>빨리 끝내는 학생</h3>
-        <button class="btn small copy-btn" data-copy="p6">복사</button>
+        <div class="prompt-head"><h3>빨리 끝내는 학생</h3><button type="button" class="btn small" data-copy="p6">복사</button></div>
         <pre id="p6">지금부터 너는 정보 과목을 잘하고 금방 지루해하는 고등학교 2학년 학생이야.
 아래 활동을 5분 만에 끝냈다고 가정하고, 학생 말투로 “선생님, 다 했는데 뭐 해요?”라고 말한 뒤
 이 학생을 위한 심화 도전 과제 2개를 제안해 줘.
@@ -87,9 +84,9 @@
   </section>
 
   <section id="remix">
-    <h2>🔁 짝 리믹스</h2>
+    <h2>짝 리믹스</h2>
     <div class="card prompt">
-      <button class="btn small copy-btn" data-copy="p7">복사</button>
+      <div class="prompt-head"><h3>동료의 활동 바꾸기</h3><button type="button" class="btn small" data-copy="p7">복사</button></div>
       <pre id="p7">아래는 동료 정보 선생님이 만든 수업 활동이야. 이것을 [난이도를 낮춘 버전 / 컴퓨터 없이 하는 언플러그드 버전 / 인공지능 단원과 융합한 버전]으로 바꿔 줘.
 원래 활동의 핵심 아이디어는 유지하고, 학생 활동을 3단계로 정리해 줘.
 
@@ -97,12 +94,49 @@
     </div>
   </section>
 
-  <section id="sheet">
-    <h2>📝 활동지 · 루브릭 (트랙 B)</h2>
+  <section id="fix">
+    <h2>막혔을 때와 올리기 전에</h2>
     <div class="grid cols-2">
       <div class="card prompt">
-        <h3>한 장 활동지 초안</h3>
-        <button class="btn small copy-btn" data-copy="p8">복사</button>
+        <div class="prompt-head"><h3>눌러도 움직이지 않을 때</h3><button type="button" class="btn small" data-copy="p10">복사</button></div>
+        <pre id="p10">[시작 버튼을 눌렀는데 아무 일도 일어나지 않아.]
+내가 한 일: [숫자를 넣고 시작을 눌렀어]
+기대한 결과: [막대가 한 칸씩 움직여야 해]
+원인을 한 문장으로 설명하고, 고친 전체 코드를 HTML 파일 한 개로 다시 줘. 다른 기능은 바꾸지 마.</pre>
+      </div>
+      <div class="card prompt">
+        <div class="prompt-head"><h3>학생에게 주기 전 점검</h3><button type="button" class="btn small" data-copy="p11">복사</button></div>
+        <pre id="p11">이 수업 도구를 학생에게 주기 전에 점검해 줘.
+1) 정보 교과 내용이 틀린 곳이 있는지, 있으면 근거와 함께
+2) 빈칸, 음수, 아주 큰 수를 넣었을 때 멈추지 않는지
+3) 학생 이름이나 입력한 내용을 바깥으로 보내는 코드가 있는지
+4) 색을 구별하기 어려운 학생도 쓸 수 있는지
+문제가 있는 항목만 표로 정리하고, 고칠 방법을 한 줄씩 적어 줘.</pre>
+      </div>
+      <div class="card prompt">
+        <div class="prompt-head"><h3>코드를 수업 자료로</h3><button type="button" class="btn small" data-copy="p12">복사</button></div>
+        <pre id="p12">아래 HTML 코드에서 핵심 알고리즘이 들어 있는 부분만 골라 줘.
+고등학교 [1]학년이 읽을 수 있게 한 줄씩 설명하고, 같은 알고리즘을 파이썬으로도 써 줘.
+마지막에 학생이 값을 바꿔 보며 확인할 질문 3개를 만들어 줘.
+
+[코드 붙여넣기]</pre>
+      </div>
+      <div class="card">
+        <h3>올리기 전에 직접 확인할 세 가지</h3>
+        <ul>
+          <li><b>답이 맞는가</b>: 손으로 푼 예 두 개와 비교합니다. AI의 점검만으로는 부족합니다.</li>
+          <li><b>멀리서도 보이는가</b>: 교실 맨 뒤에서 화면을 봅니다.</li>
+          <li><b>다시 열리는가</b>: 로그인하지 않은 다른 브라우저에서 링크를 열어 봅니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sheet">
+    <h2>활동지와 루브릭 (트랙 B)</h2>
+    <div class="grid cols-2">
+      <div class="card prompt">
+        <div class="prompt-head"><h3>한 장 활동지 초안</h3><button type="button" class="btn small" data-copy="p8">복사</button></div>
         <pre id="p8">고등학교 정보 [단원] 수업용 활동지를 A4 한 장 분량으로 만들어 줘.
 - 활동 목표: [ ]
 - 학생 활동 3단계 (각 단계마다 학생이 직접 쓰거나 그리는 칸 포함)
@@ -110,8 +144,7 @@
 학생이 바로 이해할 수 있는 쉬운 말로 써 줘.</pre>
       </div>
       <div class="card prompt">
-        <h3>3단계 루브릭</h3>
-        <button class="btn small copy-btn" data-copy="p9">복사</button>
+        <div class="prompt-head"><h3>3단계 루브릭</h3><button type="button" class="btn small" data-copy="p9">복사</button></div>
         <pre id="p9">아래 활동에 대한 과정중심평가 루브릭을 ‘잘함 / 보통 / 노력 필요’ 3단계 표로 만들어 줘.
 평가 요소는 2~3개로 하고, 각 칸은 학생 행동이 눈에 보이게 구체적으로 써 줘.
 
@@ -121,8 +154,11 @@
   </section>
 
   <section id="ideas">
-    <h2>🃏 아이디어 카드 20</h2>
+    <h2>아이디어 카드 20</h2>
     <p class="muted">아이디어가 떠오르지 않을 때 하나를 골라 “우리 학교 버전”으로 바꿔 보세요. 2022 개정 교육과정 정보 과목의 다섯 영역 기준입니다.</p>
+    <button type="button" class="btn primary" id="draw">아이디어 하나 뽑기</button>
+    <p class="drawn" id="drawn" aria-live="polite"></p>
+    <div class="chips" role="group" aria-label="영역 고르기" id="idea-filter"></div>
     <div class="grid cols-3" id="idea-grid"></div>
   </section>
 </main>
@@ -131,40 +167,54 @@
 
 <script>
 const IDEAS = {
-  "💻 컴퓨팅 시스템": [
+  "컴퓨팅 시스템": [
     ["논리 게이트 시뮬레이터", "AND·OR·NOT 스위치를 눌러 출력 전구가 켜지는지 확인"],
     ["운영체제 스케줄링 체험", "작업 막대를 FCFS·라운드로빈으로 처리하며 대기 시간 비교"],
     ["피지컬 컴퓨팅 미션 카드", "센서-판단-동작을 카드로 조합해 IoT 시나리오 설계"],
     ["이진수 변환 스피드 퀴즈", "10문제 타임어택, 모둠 대항전"],
   ],
-  "📊 데이터": [
+  "데이터": [
     ["우리 반 데이터 대시보드", "설문을 입력하면 막대·원 그래프가 바로 그려지는 도구"],
     ["압축 원리 체험기", "같은 문자 반복을 줄이는 런 렝스 인코딩 직접 해 보기"],
     ["가짜 그래프 탐정", "축을 조작한 그래프를 찾아내는 데이터 리터러시 활동"],
-    ["급식 메뉴 데이터 분석", "학교 급식 공공데이터로 선호 메뉴 찾기"],
+    ["급식 메뉴 데이터 분석", "학교 급식 공공데이터에서 자주 나온 메뉴와 요일별 특징 찾기"],
   ],
-  "🧩 알고리즘과 프로그래밍": [
+  "알고리즘과 프로그래밍": [
     ["정렬 알고리즘 시각화", "버블·선택 정렬을 한 단계씩 실행하며 비교 횟수 세기"],
     ["이진 탐색 숫자 맞히기", "AI와 대결: 최소 몇 번 만에 맞힐 수 있을까?"],
     ["미로 탈출 순서도", "순서도 블록을 배치해 캐릭터를 출구로 이동"],
     ["파이썬 텍스트 어드벤처", "조건문과 반복문으로 선택형 스토리 게임 만들기"],
   ],
-  "🤖 인공지능": [
+  "인공지능": [
     ["나만의 분류 모델 만들기", "이미지·소리 학습 도구로 분류 모델을 만들고 정확도 비교"],
     ["편향된 AI 찾기", "학습 데이터를 한쪽으로 치우치게 넣어 결과가 어떻게 바뀌는지 관찰"],
     ["K-NN 언플러그드", "좌표 위 스티커로 가까운 이웃 k개를 세어 분류하기"],
     ["프롬프트 디자인 대회", "같은 결과를 얻는 가장 짧고 정확한 프롬프트 겨루기"],
   ],
-  "🌐 디지털 문화": [
+  "디지털 문화": [
     ["AI 윤리 딜레마 카드", "‘AI로 만든 과제, 괜찮을까?’ 상황별 손들기 토론"],
     ["딥페이크 판별 챌린지", "진짜·가짜를 구별하고 판별 근거 정리하기"],
     ["저작권 신호등", "이미지·음원 사용 사례를 초록·노랑·빨강으로 분류"],
     ["디지털 발자국 지도", "하루 동안 남긴 디지털 흔적을 지도로 그리고 보호 방법 찾기"],
   ],
 };
-document.getElementById("idea-grid").innerHTML = Object.entries(IDEAS).flatMap(([unit, list]) =>
-  list.map(([t, d]) => `<div class="card"><span class="tag brand">${unit}</span><h3 style="margin-top:8px">${t}</h3><p class="muted small">${d}</p></div>`)
-).join("");
+// 바로 써 볼 수 있는 예제가 있는 카드
+const MADE = { "이진수 변환 스피드 퀴즈": "binary", "압축 원리 체험기": "rle", "가짜 그래프 탐정": "graph", "정렬 알고리즘 시각화": "sort", "K-NN 언플러그드": "knn", "운영체제 스케줄링 체험": "schedule" };
+let unit = "전체";
+function renderIdeas() {
+  document.getElementById("idea-filter").innerHTML = ["전체", ...Object.keys(IDEAS)].map(u => `<button type="button" class="chip" aria-pressed="${u === unit}" data-u="${u}">${u}</button>`).join("");
+  document.getElementById("idea-grid").innerHTML = Object.entries(IDEAS).filter(([u]) => unit === "전체" || u === unit).flatMap(([u, list]) =>
+    list.map(([t, d]) => `<div class="card"><h3>${t}</h3><p class="muted">${d}</p><p><span class="tag brand">${u}</span>${MADE[t] ? `<a href="examples.html#${MADE[t]}">예제 보기</a>` : ""}</p></div>`)).join("");
+}
+document.getElementById("idea-filter").addEventListener("click", e => {
+  if (e.target.dataset.u) { unit = e.target.dataset.u; renderIdeas(); document.querySelector(`[data-u="${unit}"]`).focus(); }
+});
+document.getElementById("draw").addEventListener("click", () => {
+  const all = Object.entries(IDEAS).filter(([u]) => unit === "전체" || u === unit).flatMap(([u, l]) => l.map(x => [u, ...x]));
+  const [u, t, d] = all[Math.floor(Math.random() * all.length)];
+  document.getElementById("drawn").textContent = `${t} (${u}): ${d}`;
+});
+renderIdeas();
 </script>
 </body>
 </html>

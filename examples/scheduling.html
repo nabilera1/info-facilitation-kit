@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU 줄 세우기</title>
+<!-- 인터넷 없이도 열리는 파일 한 개짜리 수업 도구입니다.
+     고쳐 보기: 짧은 작업부터 처리하는 sjf 함수를 만들고 두 표 아래에 더해 보세요. -->
+<style>
+  body { margin: 0; padding: 22px; font: 20px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; color: #131C42; background: #fff; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 8px 0; }
+  button, input, select, textarea { font: inherit; padding: 8px 16px; border: 1px solid #AEB8DC; border-radius: 7px; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 700; } button.main { background: #2447D6; border-color: #2447D6; color: #fff; } button:disabled { opacity: .4; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+  .jobs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .jobs input { width: 100%; box-sizing: border-box; }
+  .line { display: flex; margin: 6px 0; } .line div { box-sizing: border-box; height: 48px; display: grid; place-items: center; font-weight: 800; border: 1px solid #fff; border-radius: 4px; min-width: 0; overflow: hidden; }
+  h2 { font-size: 23px; margin: 22px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CPU 줄 세우기</h1>
+  <p>네 작업이 가, 나, 다, 라 순서로 한꺼번에 도착했습니다. 실행 시간을 바꿔 보세요.</p>
+  <div class="jobs" id="jobs"></div>
+  <div class="row"><label>시간 할당량 <input type="number" id="slice" min="1" max="9" value="2"></label><button id="long">긴 작업을 맨 앞으로</button><button id="short">짧은 작업을 맨 앞으로</button></div>
+  <h2>선입 선출 (FCFS)</h2><div class="line" id="fcfs"></div><p id="fcfs-wait"></p>
+  <h2>라운드 로빈</h2><div class="line" id="rr"></div><p id="rr-wait"></p>
+  <p id="say" aria-live="polite" style="font-weight:700"></p>
+</main>
+<script>
+const NAMES = ["가", "나", "다", "라"], COLORS = ["#FFD84D", "#8FE0B6", "#A3D8FF", "#FFB0CA"];
+const $ = id => document.getElementById(id);
+let times = [8, 2, 3, 1];
+
+function fcfs(times) { return times.map((t, job) => ({ job, t })); }        // 온 순서대로 끝까지
+function roundRobin(times, slice) {
+  const left = [...times], queue = times.map((_, i) => i), done = [];
+  while (queue.length) {
+    const job = queue.shift(), t = Math.min(slice, left[job]);               // 할당량만큼만 실행하고
+    done.push({ job, t });
+    left[job] -= t;
+    if (left[job] > 0) queue.push(job);                                      // 남았으면 줄의 맨 뒤로
+  }
+  return done;
+}
+function waits(order) {                                                       // 대기 시간 = 끝난 시각 - 실행 시간 (모두 0에 도착)
+  const end = [];
+  let now = 0;
+  for (const { job, t } of order) { now += t; end[job] = now; }
+  return end.map((e, i) => e - times[i]);
+}
+function show(id, order) {
+  const w = waits(order), avg = w.reduce((a, b) => a + b) / w.length;
+  $(id).innerHTML = order.map(({ job, t }) => `<div style="flex:${t};background:${COLORS[job]}" title="${NAMES[job]} ${t}">${NAMES[job]}</div>`).join("");
+  $(id + "-wait").innerHTML = "대기 시간 " + w.map((x, i) => `${NAMES[i]} ${x}`).join(", ") + `. 평균 <b>${avg.toFixed(2)}</b>`;
+  return avg;
+}
+function draw() {
+  const slice = Math.min(9, Math.max(1, Math.round(Number($("slice").value)) || 1));
+  const a = show("fcfs", fcfs(times)), b = show("rr", roundRobin(times, slice));
+  $("say").textContent = a === b ? "평균 대기 시간이 같습니다." : a < b ? "이번에는 선입 선출의 평균 대기 시간이 더 짧습니다. 왜 그럴까요?" : "이번에는 라운드 로빈의 평균 대기 시간이 더 짧습니다.";
+}
+function inputs() {
+  $("jobs").innerHTML = times.map((t, i) => `<label>${NAMES[i]} <input type="number" min="1" max="20" value="${t}" data-i="${i}"></label>`).join("");
+  draw();
+}
+$("jobs").oninput = e => { times[e.target.dataset.i] = Math.min(20, Math.max(1, Math.round(Number(e.target.value)) || 1)); draw(); };
+$("slice").oninput = draw;
+$("long").onclick = () => { times.sort((a, b) => b - a); inputs(); };
+$("short").onclick = () => { times.sort((a, b) => a - b); inputs(); };
+inputs();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정렬 한 단계씩</title>
+<!-- 인터넷 없이도 열리는 파일 한 개짜리 수업 도구입니다.
+     고쳐 보기: bubble 함수를 본떠 삽입 정렬을 만들고 METHODS 에 더해 보세요. -->
+<style>
+  body { margin: 0; padding: 22px; font: 20px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; color: #131C42; background: #fff; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 8px 0; }
+  button, input, select, textarea { font: inherit; padding: 8px 16px; border: 1px solid #AEB8DC; border-radius: 7px; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 700; } button.main { background: #2447D6; border-color: #2447D6; color: #fff; } button:disabled { opacity: .4; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+  #bars { display: flex; align-items: flex-end; gap: 8px; height: 220px; margin: 14px 0; }
+  #bars div { flex: 1; background: #A3D8FF; border-radius: 5px 5px 0 0; font-weight: 800; text-align: center; padding-top: 4px; }
+  #bars .look { background: #FFD84D; } #bars .swap { background: #FFB68F; } #bars .fixed { background: #8FE0B6; }
+  #say { min-height: 1.8em; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>정렬 한 단계씩</h1>
+  <div class="row"><select id="method" aria-label="정렬 방법"><option value="bubble">버블 정렬</option><option value="selection">선택 정렬</option></select>
+    <button class="main" id="step">한 단계</button><button id="auto">자동 실행</button><button id="reset">처음으로</button><button id="shuffle">새 숫자</button></div>
+  <div id="bars"></div>
+  <p id="say" aria-live="polite"></p>
+  <p>비교 <b id="compare">0</b>번, 교환 <b id="swap">0</b>번</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+/* function* 은 yield 를 만날 때마다 멈춘다. 그래서 정렬 코드를 그대로 두고 한 단계씩 볼 수 있다 */
+function* bubble(a) {
+  for (let end = a.length - 1; end > 0; end--) {
+    for (let i = 0; i < end; i++) {
+      yield { type: "look", at: [i, i + 1], fixedFrom: end + 1, text: `${a[i]}${wa(a[i])} ${a[i + 1]}${eul(a[i + 1])} 비교합니다` };
+      if (a[i] > a[i + 1]) {
+        [a[i], a[i + 1]] = [a[i + 1], a[i]];
+        yield { type: "swap", at: [i, i + 1], fixedFrom: end + 1, text: "앞이 더 크므로 자리를 바꿉니다" };
+      }
+    }
+  }
+}
+function* selection(a) {
+  for (let start = 0; start < a.length - 1; start++) {
+    let min = start;
+    for (let i = start + 1; i < a.length; i++) {
+      yield { type: "look", at: [min, i], fixedTo: start, text: `지금까지 가장 작은 ${a[min]}${wa(a[min])} ${a[i]}${eul(a[i])} 비교합니다` };
+      if (a[i] < a[min]) min = i;
+    }
+    if (min !== start) {
+      [a[start], a[min]] = [a[min], a[start]];
+      yield { type: "swap", at: [start, min], fixedTo: start, text: `가장 작은 ${a[start]}${eul(a[start])} 앞으로 보냅니다` };
+    }
+  }
+}
+const eul = n => [2, 4, 5, 9].includes(n) ? "를" : "을", wa = n => [2, 4, 5, 9].includes(n) ? "와" : "과";   // 조사
+const METHODS = { bubble, selection };
+let numbers = [6, 3, 8, 2, 7, 1, 5, 4], a, run, compare, swap, timer = null;
+
+function draw(s) {
+  $("bars").innerHTML = a.map((v, i) => {
+    const fixed = !s || (s.fixedFrom !== undefined ? i >= s.fixedFrom : i < s.fixedTo);
+    return `<div class="${s && s.at.includes(i) ? s.type : fixed && s !== null ? "fixed" : ""}" style="height:${v / a.length * 100}%">${v}</div>`;
+  }).join("");
+  $("compare").textContent = compare; $("swap").textContent = swap;
+}
+function stopAuto() { clearInterval(timer); timer = null; $("auto").textContent = "자동 실행"; }
+function reset() {
+  stopAuto();
+  a = [...numbers]; run = METHODS[$("method").value](a); compare = swap = 0;
+  draw(null);
+  $("say").textContent = "[한 단계]를 누르기 전에, 어떤 막대끼리 비교할지 먼저 말해 보세요.";
+  $("step").disabled = $("auto").disabled = false;
+}
+function step() {
+  const { value: s, done } = run.next();
+  if (done) { stopAuto(); draw(undefined); $("say").textContent = "정렬이 끝났습니다."; $("step").disabled = $("auto").disabled = true; return; }
+  if (s.type === "look") compare++; else swap++;
+  draw(s); $("say").textContent = s.text;
+}
+$("step").onclick = () => { stopAuto(); step(); };
+$("auto").onclick = () => { if (timer) stopAuto(); else { timer = setInterval(step, 500); $("auto").textContent = "멈추기"; } };
+$("reset").onclick = $("method").onchange = reset;
+$("shuffle").onclick = () => { for (let i = numbers.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [numbers[i], numbers[j]] = [numbers[j], numbers[i]]; } reset(); };
+reset();
+</script>
+</body>
+</html>

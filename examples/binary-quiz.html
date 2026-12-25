@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이진수 스피드 퀴즈</title>
+<!-- 인터넷 없이도 열리는 파일 한 개짜리 수업 도구입니다.
+     고쳐 보기: BITS 를 8로 바꾸면 문제가 어려워지고, COUNT 를 바꾸면 문제 수가 달라집니다. -->
+<style>
+  body { margin: 0; padding: 22px; font: 20px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; color: #131C42; background: #fff; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 8px 0; }
+  button, input, select, textarea { font: inherit; padding: 8px 16px; border: 1px solid #AEB8DC; border-radius: 7px; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 700; } button.main { background: #2447D6; border-color: #2447D6; color: #fff; } button:disabled { opacity: .4; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+  .q { font-size: 68px; font-weight: 800; letter-spacing: .06em; line-height: 1.25; margin: 10px 0; }
+  .bits { display: flex; gap: 6px; } .bits span { width: 62px; text-align: center; background: #E3E9FF; border-radius: 6px; font-weight: 700; }
+  #say { min-height: 3.4em; font-weight: 700; } .ok { color: #14693F; } .no { color: #B3261E; }
+</style>
+</head>
+<body>
+<main>
+  <h1>이진수 스피드 퀴즈</h1>
+  <div id="quiz">
+    <p id="step"></p>
+    <div class="bits" id="bits" aria-label="자릿값"></div>
+    <div class="q" id="q"></div>
+    <form class="row" id="form"><input id="answer" inputmode="numeric" autocomplete="off" size="10" aria-label="답"><button class="main">확인</button><button type="button" id="next" hidden>다음 문제</button></form>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <div id="end" hidden><p class="q" id="score"></p><p id="time"></p><button class="main" id="again">다시 하기</button></div>
+</main>
+<script>
+const BITS = 5, COUNT = 10;
+const $ = id => document.getElementById(id);
+let step, score, answer, value, toBinary, started, before;
+
+function nextQuestion() {
+  do { value = 1 + Math.floor(Math.random() * (2 ** BITS - 1)); } while (value === before);   // 같은 수가 잇달아 나오지 않게
+  before = value;
+  toBinary = Math.random() < 0.5;
+  answer = toBinary ? value.toString(2) : String(value);
+  $("step").textContent = `${step} / ${COUNT} 문제: ` + (toBinary ? "십진수를 이진수로 바꾸세요" : "이진수를 십진수로 바꾸세요");
+  $("q").textContent = toBinary ? value : value.toString(2).padStart(BITS, "0");
+  $("answer").value = ""; $("answer").disabled = false; if (step > 1 || window === top) $("answer").focus({ preventScroll: true });
+  $("say").textContent = ""; $("next").hidden = true;
+}
+function explain() {                       // 1인 자리의 자릿값만 모아 더한다
+  const parts = [];
+  for (let i = BITS - 1; i >= 0; i--) if (value & (1 << i)) parts.push(2 ** i);
+  return `${parts.join(" + ")} = ${value}, 이진수로 ${value.toString(2)}`;
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  if ($("answer").disabled) return;
+  const typed = $("answer").value.trim();
+  if (!typed) return;
+  const ok = typed.replace(/^0+(?=.)/, "") === answer;       // 앞에 0을 붙여도 정답
+  if (ok) score++;
+  $("say").className = ok ? "ok" : "no";
+  $("say").textContent = (ok ? "맞았습니다. " : "아쉽습니다. ") + explain();
+  $("answer").disabled = true;
+  $("next").textContent = step === COUNT ? "결과 보기" : "다음 문제";
+  $("next").hidden = false; $("next").focus({ preventScroll: true });
+};
+$("next").onclick = () => {
+  if (step < COUNT) { step++; nextQuestion(); return; }
+  $("quiz").hidden = true; $("end").hidden = false;
+  $("score").textContent = `${COUNT}문제 중 ${score}문제`;
+  $("time").textContent = `걸린 시간 ${Math.round((Date.now() - started) / 1000)}초`;
+};
+function start() { step = 1; score = 0; started = Date.now(); $("quiz").hidden = false; $("end").hidden = true; nextQuestion(); }
+$("again").onclick = start;
+$("bits").innerHTML = Array.from({ length: BITS }, (_, i) => `<span>${2 ** (BITS - 1 - i)}</span>`).join("");
+start();
+</script>
+</body>
+</html>

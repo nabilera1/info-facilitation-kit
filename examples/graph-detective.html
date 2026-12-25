@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가짜 그래프 탐정</title>
+<!-- 인터넷 없이도 열리는 파일 한 개짜리 수업 도구입니다.
+     고쳐 보기: DATA 의 이름과 값을 우리 학교 자료로 바꿔 보세요. 여기 있는 값은 설명을 위해 지어낸 것입니다. -->
+<style>
+  body { margin: 0; padding: 22px; font: 20px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; color: #131C42; background: #fff; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 8px 0; }
+  button, input, select, textarea { font: inherit; padding: 8px 16px; border: 1px solid #AEB8DC; border-radius: 7px; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 700; } button.main { background: #2447D6; border-color: #2447D6; color: #fff; } button:disabled { opacity: .4; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+  #chart { display: grid; grid-template-columns: 64px 1fr; height: 280px; margin: 16px 0 44px; }
+  #axis { position: relative; } #axis span { position: absolute; right: 10px; transform: translateY(50%); }
+  #plot { display: flex; align-items: flex-end; justify-content: space-around; border-left: 3px solid #131C42; border-bottom: 3px solid #131C42; }
+  #plot div { width: 26%; background: #2447D6; position: relative; } #plot div + div { background: #FFB68F; }
+  #plot b { position: absolute; bottom: 100%; width: 100%; text-align: center; } #plot i { position: absolute; top: calc(100% + 8px); width: 100%; text-align: center; font-style: normal; }
+  input[type=range] { padding: 0; flex: 1; min-width: 200px; accent-color: #2447D6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>가짜 그래프 탐정</h1>
+  <p>어느 동아리의 만족도가 훨씬 높아 보이나요? (설명을 위해 지어낸 값입니다)</p>
+  <div id="chart"><div id="axis"></div><div id="plot"></div></div>
+  <div class="row"><label for="from">세로축 시작점</label><input type="range" id="from" min="0" max="78" value="78"><b id="now"></b></div>
+  <div class="row"><button class="main" id="honest">0부터 그리기</button><button id="trick">78부터 그리기</button></div>
+  <p id="say" aria-live="polite"></p>
+</main>
+<script>
+const DATA = [["가 동아리", 80], ["나 동아리", 84]], TOP = 86;
+const $ = id => document.getElementById(id);
+
+function draw() {
+  const from = Number($("from").value), height = v => (v - from) / (TOP - from) * 100;   // 축의 시작점이 막대 높이를 바꾼다
+  $("plot").innerHTML = DATA.map(([name, v]) => `<div style="height:${height(v)}%"><b>${v}점</b><i>${name}</i></div>`).join("");
+  $("axis").innerHTML = [0, .25, .5, .75, 1].map(t => `<span style="bottom:${t * 100}%">${Math.round((from + (TOP - from) * t) * 10) / 10}</span>`).join("");
+  $("now").textContent = `${from}점`;
+  const real = DATA[1][1] / DATA[0][1], seen = height(DATA[1][1]) / height(DATA[0][1]);
+  $("say").innerHTML = `실제 점수는 <b>${real.toFixed(2)}배</b>인데, 막대 높이는 <b>${seen.toFixed(2)}배</b>로 보입니다.` + (from === 0 ? " 0부터 그리면 두 비율이 같습니다." : "");
+}
+$("from").oninput = draw;
+$("honest").onclick = () => { $("from").value = 0; draw(); };
+$("trick").onclick = () => { $("from").value = 78; draw(); };
+draw();
+</script>
+</body>
+</html>

@@ -4,25 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>활동지 | 정보 수업 나눔 키트</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>정</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <meta name="description" content="한 장 설계, 갤러리 피드백, 실천 약속, 적용 기록 활동지">
+  <meta property="og:title" content="활동지 | 정보 수업 나눔 키트">
+  <meta property="og:description" content="한 장 설계, 갤러리 피드백, 실천 약속, 적용 기록 활동지">
+  <meta property="og:image" content="https://nabilera1.github.io/info-facilitation-kit/assets/site-preview.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js"></script>
 </head>
 <body>
 <header id="site-header"></header>
 
 <main class="container">
   <section class="hero no-print">
-    <span class="eyebrow">인쇄용</span>
     <h1>활동지</h1>
-    <p class="lead">브라우저의 인쇄(Ctrl+P / ⌘+P)를 누르면 메뉴 없이 활동지만 한 장씩 인쇄됩니다. PDF로 저장해 배포해도 좋습니다.</p>
-    <div class="hero-actions"><button class="btn primary" onclick="window.print()">🖨️ 전체 인쇄</button></div>
-    <nav class="toc"><a href="#sheet1">① 한 장 설계 양식</a><a href="#sheet2">② 갤러리 피드백</a><a href="#sheet3">③ 실천 약속 카드</a></nav>
+    <p class="lead">브라우저의 인쇄(Ctrl+P / ⌘+P)를 누르면 메뉴 없이 활동지만 한 장씩 인쇄됩니다. 한 종류만 필요하면 아래에서 고르세요.</p>
+    <div class="hero-actions"><button type="button" class="btn primary" onclick="window.print()">전체 인쇄</button><button type="button" class="btn" data-print="sheet1">한 장 설계만</button><button type="button" class="btn" data-print="sheet2">갤러리 피드백만</button><button type="button" class="btn" data-print="sheet3">실천 약속만</button><button type="button" class="btn" data-print="sheet4">적용 기록만</button></div>
+    <nav class="toc"><a href="#sheet1">한 장 설계 양식</a><a href="#sheet2">갤러리 피드백</a><a href="#sheet3">실천 약속 카드</a><a href="#sheet4">교실 적용 기록</a></nav>
   </section>
 
   <article class="sheet" id="sheet1">
-    <h2>① 실습 → 우리 교실 · 한 장 설계</h2>
+    <h2>실습을 우리 교실로, 한 장 설계</h2>
     <p class="muted">완벽한 지도안이 아니라, 동료 선생님에게 소개하는 한 장이면 충분합니다.</p>
     <div class="row">
       <div class="box"><b>단원 (영역)</b>□ 컴퓨팅 시스템 □ 데이터 □ 알고리즘과 프로그래밍 □ 인공지능 □ 디지털 문화</div>
@@ -43,14 +46,14 @@
   </article>
 
   <article class="sheet" id="sheet2">
-    <h2>② 갤러리 워크 피드백</h2>
+    <h2>갤러리 워크 피드백</h2>
     <p class="muted">동료의 산출물을 둘러보며 색깔에 맞는 포스트잇을 남겨 주세요. 공감 스티커는 1인 3개입니다.</p>
     <div class="notes">
-      <div class="note y">🙌 가져갈게요<br><span class="muted" style="font-weight:400">내 수업에 써 보고 싶어요</span></div>
-      <div class="note g">💡 이렇게 더하면<br><span class="muted" style="font-weight:400">보완 아이디어 한 줄</span></div>
-      <div class="note b">❓ 궁금해요<br><span class="muted" style="font-weight:400">운영 방법 질문</span></div>
+      <div class="note y">🙌 가져갈게요<br><span class="muted">내 수업에 써 보고 싶어요</span></div>
+      <div class="note g">💡 이렇게 더하면<br><span class="muted">보완 아이디어 한 줄</span></div>
+      <div class="note b">❓ 궁금해요<br><span class="muted">운영 방법 질문</span></div>
     </div>
-    <h3 style="margin-top:20px">내가 꼭 가져가고 싶은 아이디어 3</h3>
+    <h3>내가 꼭 가져가고 싶은 아이디어 3</h3>
     <div class="box"><b>1. 누구의 · 어떤 아이디어</b></div>
     <div class="box"><b>2.</b></div>
     <div class="box"><b>3.</b></div>
@@ -61,35 +64,62 @@
   </article>
 
   <article class="sheet" id="sheet3">
-    <h2>③ 실천 약속 카드</h2>
+    <h2>실천 약속 카드</h2>
     <p class="muted">아래 카드를 잘라 사용하세요. 오른쪽 카드는 진행자가 사진으로 찍어 한 달 뒤 보내 드립니다.</p>
     <div class="row">
-      <div class="box tall" style="border-style:dashed">
-        <b>🤝 나와의 약속</b>
+      <div class="box tall cut">
+        <b>나와의 약속</b>
         다음 학기 ____월에,<br>저는 __________________ 수업에서<br>__________________________ 을(를)<br>해 보겠습니다.
-        <p class="sign muted" style="margin-top:20px">이름 ______________</p>
+        <p class="sign muted">이름 ______________</p>
       </div>
-      <div class="box tall" style="border-style:dashed">
-        <b>💌 한 달 뒤의 나에게</b>
+      <div class="box tall cut">
+        <b>한 달 뒤의 나에게</b>
         <br><br><br><br>
         <p class="sign muted">연락처(단톡방 이름 또는 메일) ______________</p>
       </div>
     </div>
     <div class="row">
-      <div class="box tall" style="border-style:dashed">
-        <b>🤝 나와의 약속</b>
+      <div class="box tall cut">
+        <b>나와의 약속</b>
         다음 학기 ____월에,<br>저는 __________________ 수업에서<br>__________________________ 을(를)<br>해 보겠습니다.
-        <p class="sign muted" style="margin-top:20px">이름 ______________</p>
+        <p class="sign muted">이름 ______________</p>
       </div>
-      <div class="box tall" style="border-style:dashed">
-        <b>💌 한 달 뒤의 나에게</b>
+      <div class="box tall cut">
+        <b>한 달 뒤의 나에게</b>
         <br><br><br><br>
         <p class="sign muted">연락처(단톡방 이름 또는 메일) ______________</p>
       </div>
     </div>
   </article>
+
+  <article class="sheet" id="sheet4">
+    <h2>교실 적용 기록</h2>
+    <p class="muted">약속한 활동을 해 본 뒤 5분만 적어 주세요. 잘 안 된 이야기가 다음 선생님에게 가장 큰 도움이 됩니다.</p>
+    <div class="row">
+      <div class="box"><b>활동 이름</b></div>
+      <div class="box"><b>날짜, 학년, 인원</b></div>
+    </div>
+    <div class="box"><b>계획과 달라진 점</b></div>
+    <div class="row">
+      <div class="box tall"><b>학생들이 가장 몰입한 순간</b></div>
+      <div class="box tall"><b>학생들이 막힌 지점</b></div>
+    </div>
+    <div class="box"><b>기억에 남는 학생의 말이나 결과물 (이름은 적지 않습니다)</b></div>
+    <div class="box"><b>걸린 시간</b>계획 ____분, 실제 ____분</div>
+    <div class="box"><b>다음에 할 때 바꿀 한 가지</b></div>
+    <div class="box"><b>다른 선생님에게</b>□ 그대로 추천 &nbsp; □ 고쳐서 추천 &nbsp; □ 추천하지 않음 &nbsp; 까닭:</div>
+    <p class="sign muted">작성자 ______________ &nbsp; 자료집에 공유 □</p>
+  </article>
 </main>
 
 <footer id="site-footer"></footer>
+<script>
+document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById(b.dataset.print).classList.add("printing");
+  document.body.classList.add("print-one");
+  print();
+}));
+addEventListener("afterprint", () => { document.body.classList.remove("print-one"); document.querySelectorAll(".printing").forEach(s => s.classList.remove("printing")); });
+</script>
 </body>
 </html>

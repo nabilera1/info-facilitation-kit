@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>압축 원리 체험기</title>
+<!-- 인터넷 없이도 열리는 파일 한 개짜리 수업 도구입니다.
+     고쳐 보기: encode 함수에서 한 번만 나온 글자의 1을 빼면 어떻게 될까요? 그때 되돌릴 수 있을까요? -->
+<style>
+  body { margin: 0; padding: 22px; font: 20px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; color: #131C42; background: #fff; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 8px 0; }
+  button, input, select, textarea { font: inherit; padding: 8px 16px; border: 1px solid #AEB8DC; border-radius: 7px; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 700; } button.main { background: #2447D6; border-color: #2447D6; color: #fff; } button:disabled { opacity: .4; }
+  .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin: 12px 0; }
+  textarea { width: 100%; box-sizing: border-box; font-family: Consolas, monospace; }
+  .out { font: 700 26px/1.5 Consolas, "Malgun Gothic", monospace; background: #F0F3FC; border-radius: 8px; padding: 12px 16px; overflow-wrap: anywhere; word-break: break-all; min-height: 1.5em; }
+  .bar { height: 34px; background: #2447D6; color: #fff; font-weight: 700; padding: 0 10px; border-radius: 5px; margin: 5px 0; white-space: nowrap; box-sizing: border-box; min-width: 128px; max-width: 100%; } .bar.after { background: #FFD84D; color: #131C42; }
+</style>
+</head>
+<body>
+<main>
+  <h1>압축 원리 체험기</h1>
+  <p>같은 글자가 이어지면 ‘글자와 개수’로 줄여 적습니다. 숫자가 아닌 글자를 넣어 보세요.</p>
+  <textarea id="input" rows="2" maxlength="300" aria-label="압축할 글자">WWWWWWBBBWWWWWWWWRR</textarea>
+  <div class="row"><button data-try="WWWWWWBBBWWWWWWWWRR">반복이 많은 글</button><button data-try="ABCABCABC">번갈아 나오는 글</button><button data-try="정보 수업">평범한 글</button></div>
+  <p>압축한 결과</p><div class="out" id="output"></div>
+  <p>되돌린 결과</p><div class="out" id="back"></div>
+  <div id="bars" style="margin-top:14px"></div>
+  <p id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+function encode(text) {
+  const chars = [...text];
+  let result = "", i = 0;
+  while (i < chars.length) {
+    let count = 1;
+    while (chars[i + count] === chars[i]) count++;     // 같은 글자가 몇 번 이어지는지 센다
+    result += chars[i] + count;
+    i += count;
+  }
+  return result;
+}
+function decode(code) {
+  return code.replace(/([^0-9])([0-9]+)/gsu, (_, ch, n) => ch.repeat(Number(n)));
+}
+function draw() {
+  const text = $("input").value.replace(/[0-9]/g, "");   // 숫자는 개수와 헷갈리므로 뺀다
+  const code = encode(text), a = [...text].length, b = [...code].length;
+  $("output").textContent = code; $("back").textContent = decode(code);
+  const long = Math.max(a, b, 1);
+  $("bars").innerHTML = `<div class="bar" style="width:${a / long * 100}%">원래 ${a}글자</div><div class="bar after" style="width:${b / long * 100}%">압축 ${b}글자</div>`;
+  $("say").textContent = !a ? "글자를 넣어 보세요." : b < a ? `${Math.round((1 - b / a) * 100)}% 줄었습니다.` : b === a ? "길이가 그대로입니다." : `오히려 ${b - a}글자 늘었습니다. 왜 그럴까요?`;
+}
+$("input").oninput = draw;
+document.querySelectorAll("[data-try]").forEach(btn => btn.onclick = () => { $("input").value = btn.dataset.try; draw(); });
+draw();
+</script>
+</body>
+</html>
